@@ -1,0 +1,166 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Nexus Mods",
+        "description": "Paste your personal API key. You can find it at the bottom of {api_keys_url}.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-enter your Nexus Mods API key",
+        "description": "Your Nexus Mods API key stopped working. Paste a new one from {api_keys_url}.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nexus Mods rejected that API key.",
+      "cannot_connect": "Could not reach Nexus Mods. Try again in a moment.",
+      "unknown": "Unexpected error. Check the logs for details."
+    },
+    "abort": {
+      "already_configured": "This Nexus Mods account is already set up.",
+      "reauth_successful": "API key updated.",
+      "wrong_account": "That API key belongs to a different Nexus Mods account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nexus Mods options",
+        "description": "Follow games to get their trending and newest mods. Enter a game's domain name (for example `skyrimspecialedition`) or paste a link to its page on nexusmods.com.",
+        "data": {
+          "games": "Games to follow",
+          "include_adult": "Include adult mods in new-mod feeds",
+          "author_scan_interval": "How often to check your mods and bug reports",
+          "games_scan_interval": "How often to check followed games"
+        }
+      }
+    },
+    "error": {
+      "unknown_game": "Nexus Mods doesn't recognise: {bad_games}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "undeclared_ai_mods": { "name": "Mods missing an AI declaration" },
+      "files_quarantined": { "name": "Files quarantined" },
+      "media_awaiting_approval": { "name": "Media awaiting approval" },
+      "new_bug_reports": { "name": "Untriaged bug reports" }
+    },
+    "event": {
+      "bug_reports": {
+        "name": "Bug reports",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_bug": "New bug report",
+              "bug_activity": "New reply"
+            }
+          }
+        }
+      },
+      "milestones": {
+        "name": "Milestones",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "downloads_milestone": "Downloads milestone",
+              "unique_downloads_milestone": "Unique downloads milestone",
+              "endorsements_milestone": "Endorsements milestone"
+            }
+          }
+        }
+      },
+      "game_new_mods": {
+        "name": "New mod",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_mod": "New mod published"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "game_trending_image": { "name": "Trending mod picture" }
+    },
+    "sensor": {
+      "total_downloads": { "name": "Total downloads" },
+      "total_unique_downloads": { "name": "Total unique downloads" },
+      "total_endorsements": { "name": "Total endorsements" },
+      "total_views": { "name": "Total views" },
+      "open_bugs": { "name": "Open bug reports" },
+      "mod_count": { "name": "Mods" },
+      "quarantined_files": { "name": "Quarantined files" },
+      "pending_media": { "name": "Media awaiting approval" },
+      "mod_downloads": { "name": "Downloads" },
+      "mod_unique_downloads": { "name": "Unique downloads" },
+      "mod_endorsements": { "name": "Endorsements" },
+      "mod_views": { "name": "Views" },
+      "mod_open_bugs": { "name": "Open bug reports" },
+      "mod_comments": { "name": "Comments" },
+      "mod_files": { "name": "Files" },
+      "mod_quarantined_files": { "name": "Quarantined files" },
+      "mod_pending_media": { "name": "Media awaiting approval" },
+      "mod_articles": { "name": "Articles" },
+      "mod_discussions": { "name": "Forum topics" },
+      "mod_last_updated": { "name": "Last updated" },
+      "game_trending": { "name": "Trending mod" },
+      "game_newest_mod": { "name": "Newest mod" }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": { "message": "No loaded Nexus Mods account has that config entry ID." },
+    "no_loaded_entries": { "message": "No Nexus Mods account is set up and loaded." },
+    "entry_required": { "message": "More than one Nexus Mods account is set up. Choose one with config_entry_id." }
+  },
+  "services": {
+    "update_bug": {
+      "name": "Update bug report",
+      "description": "Change the status, priority or fixed version of a bug report on one of your mods.",
+      "fields": {
+        "config_entry_id": { "name": "Account", "description": "The Nexus Mods account to use. Only needed if you've set up more than one." },
+        "bug_id": { "name": "Bug report ID", "description": "The bug report's ID, from a Bug reports event or the Open bug reports sensor." },
+        "status": { "name": "Status", "description": "The new status." },
+        "priority": { "name": "Priority", "description": "The new priority." },
+        "fixed_version": { "name": "Fixed in version", "description": "The version that fixes the bug." }
+      }
+    },
+    "reply_to_bug": {
+      "name": "Reply to bug report",
+      "description": "Post a reply on a bug report. BBCode is supported.",
+      "fields": {
+        "config_entry_id": { "name": "Account", "description": "The Nexus Mods account to use. Only needed if you've set up more than one." },
+        "bug_id": { "name": "Bug report ID", "description": "The bug report's ID." },
+        "message": { "name": "Message", "description": "The reply text." }
+      }
+    }
+  },
+  "selector": {
+    "bug_status": {
+      "options": {
+        "new": "New",
+        "known_issue": "Known issue",
+        "investigating": "Investigating",
+        "needs_more_info": "Needs more info",
+        "fixed": "Fixed",
+        "duplicate": "Duplicate",
+        "not_a_bug": "Not a bug",
+        "wont_fix": "Won't fix"
+      }
+    },
+    "bug_priority": {
+      "options": {
+        "not_set": "Not set",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    }
+  }
+}

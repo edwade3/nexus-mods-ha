@@ -1,0 +1,60 @@
+update_bug:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: nexus_mods
+    bug_id:
+      required: true
+      example: "123456"
+      selector:
+        text:
+    status:
+      required: false
+      selector:
+        select:
+          translation_key: bug_status
+          options:
+            - new
+            - known_issue
+            - investigating
+            - needs_more_info
+            - fixed
+            - duplicate
+            - not_a_bug
+            - wont_fix
+    priority:
+      required: false
+      selector:
+        select:
+          translation_key: bug_priority
+          options:
+            - not_set
+            - low
+            - medium
+            - high
+    fixed_version:
+      required: false
+      example: "1.2.3"
+      selector:
+        text:
+
+reply_to_bug:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: nexus_mods
+    bug_id:
+      required: true
+      example: "123456"
+      selector:
+        text:
+    message:
+      required: true
+      example: "Thanks! Fixed in 1.2.3."
+      selector:
+        text:
+          multiline: true
